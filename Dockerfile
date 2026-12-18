@@ -1,17 +1,12 @@
-# Use a Java 17 runtime
-FROM eclipse-temurin:17-jdk
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /src
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+COPY src ./src
+RUN mvn -B package -DskipTests
 
-# Create a working directory inside the container
+FROM eclipse-temurin:17-jre
 WORKDIR /app
-
-# The JAR will be built by Maven into the target folder
-ARG JAR_FILE=target/*.jar
-
-# Copy the JAR produced by Maven into the image
-COPY ${JAR_FILE} app.jar
-
-# Spring Boot listens on 8080 by default
+COPY --from=build /src/target/*.jar app.jar
 EXPOSE 8080
-
-# Start the application
 ENTRYPOINT ["java", "-jar", "app.jar"]
