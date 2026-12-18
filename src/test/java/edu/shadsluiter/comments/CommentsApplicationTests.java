@@ -12,9 +12,4 @@ class CommentsApplicationTests {
 	void contextLoads() {
 	}
 
-	@Test
-	void intentionalCiFailure() {
-        fail("Intentional CST-323 CI failure");
-	}
-
 }
