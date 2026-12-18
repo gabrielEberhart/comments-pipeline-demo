@@ -30,7 +30,7 @@ public class MainController {
             // show filtered queries
             List<AppComment> filteredComments = new ArrayList<>();
             for (AppComment comment : allComments) {
-                if (query.equals(comment.getAuthor())) {
+                if (query.equalsIgnoreCase(comment.getAuthor())) {
                     filteredComments.add(comment);
                 }
             }
